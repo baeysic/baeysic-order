@@ -178,10 +178,11 @@ function upd(){
  $('cdn').textContent=cc?(dis?'Code applied: RM'+dis+' off':'Code not recognised. You can still send it and we will check.'):'';
  var from=o.dataset.from==='1';
  t.textContent=(from?'from ':'')+'RM'+tot;
- tl.textContent=from?'Estimated total (before shipping)':'Total (before shipping)';
+ var fr=tot>=60,sh=fr?'free shipping':'before shipping';
+ tl.textContent=(from?'Estimated total':'Total')+' ('+sh+')';
  $('colw').style.display=o.dataset.c==='1'?'':'none';
  $('wc').textContent=w.value.length;
- var msg='Hi Baeysic! I would like to order:\n'+q.value+' x '+o.dataset.n+(o.dataset.c==='1'?' ('+c.value+')':'')+'\nTotal: '+(from?'from ':'')+'RM'+tot+' (before shipping)\n'+(dis?'Code discount: RM'+dis+'\n':'')+(nm.value?'Name: '+nm.value+'\n':'')+(w.value?'Wish note: '+w.value+'\n':'')+(cd.value.trim()?'Code: '+cd.value.trim().toUpperCase()+'\n':'')+(m.value?'Notes: '+m.value+'\n':'')+'I will send my photos here. Please show me a preview first.';
+ var msg='Hi Baeysic! I would like to order:\n'+q.value+' x '+o.dataset.n+(o.dataset.c==='1'?' ('+c.value+')':'')+'\nTotal: '+(from?'from ':'')+'RM'+tot+' ('+sh+')\n'+(dis?'Code discount: RM'+dis+'\n':'')+(nm.value?'Name: '+nm.value+'\n':'')+(w.value?'Wish note: '+w.value+'\n':'')+(cd.value.trim()?'Code: '+cd.value.trim().toUpperCase()+'\n':'')+(m.value?'Notes: '+m.value+'\n':'')+'I will send my photos here. Please show me a preview first.';
  wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 [p,c,q,nm,w,m,cd].forEach(function(e){e.addEventListener('input',upd)});
