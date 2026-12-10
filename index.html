@@ -148,17 +148,18 @@ footer a{margin:0 10px;font-size:13px;letter-spacing:.16em;text-transform:upperc
 <div class="row"><div id="colw"><label for="c">Colour</label><select id="c"><option>Gold</option><option>Silver</option></select></div>
 <div><label for="q">Quantity</label><select id="q"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
 <label for="n">Your name</label><input id="nm" placeholder="e.g. Aisyah">
+<label for="ar">Delivery to</label><select id="ar"><option value="WM">West Malaysia (RM5 shipping)</option><option value="EM">East Malaysia: Sabah, Sarawak, Labuan (RM15 shipping)</option></select>
 <label for="w">Wish note (free, max 150 characters)</label><textarea id="w" rows="3" maxlength="150" placeholder="A short message for the card…"></textarea><div class="cnt"><span id="wc">0</span>/150</div>
 <label for="cd">Friend's or creator's code (optional)</label><input id="cd" placeholder="e.g. BAE-SARAH" style="text-transform:uppercase"><div class="cnt" id="cdn" style="text-align:left"></div>
 <label for="m">Other notes (optional)</label><textarea id="m" rows="2" placeholder="Add-ons, initial, deadline, urgent order…"></textarea>
-<div class="total"><span id="tl">Total (before shipping)</span><b id="t">RM89</b></div>
+<div class="total"><span id="tl">Total (incl. shipping)</span><b id="t">RM89</b></div>
 <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
 <p class="note">You send your photos in the chat. We show you a preview first. You only pay once you are happy.</p>
 </form></div></section>
 
 <section class="faqs" id="faq"><div class="wrap"><div class="title"><h2>Good to know</h2></div>
 <details><summary>Do I see my photos before I pay?</summary><p>Yes. We send you a preview first. Only when you say okay do we ask for payment.</p></details>
-<details><summary>How long does it take?</summary><p>2–3 working days to make. Need it urgently? Ask us about same-day Lalamove delivery. We ship from Ampang.</p></details>
+<details><summary>How long does it take?</summary><p>2–3 working days to make. Need it urgently? Ask us about same-day Lalamove delivery. We ship from Ampang. Shipping is RM5 to West Malaysia and RM15 to East Malaysia, and free for orders of RM60 and above.</p></details>
 <details><summary>What if my photo gets ruined later?</summary><p>Every locket comes with one free set of backup photos, so you can replace them yourself. Extra different photos are RM2 per pair.</p></details>
 <details><summary>Is there a gift message?</summary><p>Yes. A wish note of up to 150 characters is free with your order.</p></details>
 <details><summary>How do I look after it?</summary><p>Keep it away from sweat, perfume and chemicals (shampoo too). Quick splashes are fine, but remove it before swimming or sleeping, and dry it gently afterwards. A thin coat of clear nail polish helps the finish last longer.</p></details>
@@ -177,15 +178,16 @@ function upd(){
  var cc=cd.value.trim().toUpperCase(),dis=CODES[cc]||0,tot=Math.max(0,+o.value*+q.value-dis);
  $('cdn').textContent=cc?(dis?'Code applied: RM'+dis+' off':'Code not recognised. You can still send it and we will check.'):'';
  var from=o.dataset.from==='1';
- t.textContent=(from?'from ':'')+'RM'+tot;
- var fr=tot>=60,sh=fr?'free shipping':'before shipping';
+ var fr=tot>=60,ship=fr?0:($('ar').value==='EM'?15:5),grand=tot+ship;
+ t.textContent=(from?'from ':'')+'RM'+grand;
+ var sh=fr?'free shipping':'incl. RM'+ship+' shipping';
  tl.textContent=(from?'Estimated total':'Total')+' ('+sh+')';
  $('colw').style.display=o.dataset.c==='1'?'':'none';
  $('wc').textContent=w.value.length;
- var msg='Hi Baeysic! I would like to order:\n'+q.value+' x '+o.dataset.n+(o.dataset.c==='1'?' ('+c.value+')':'')+'\nTotal: '+(from?'from ':'')+'RM'+tot+' ('+sh+')\n'+(dis?'Code discount: RM'+dis+'\n':'')+(nm.value?'Name: '+nm.value+'\n':'')+(w.value?'Wish note: '+w.value+'\n':'')+(cd.value.trim()?'Code: '+cd.value.trim().toUpperCase()+'\n':'')+(m.value?'Notes: '+m.value+'\n':'')+'I will send my photos here. Please show me a preview first.';
+ var msg='Hi Baeysic! I would like to order:\n'+q.value+' x '+o.dataset.n+(o.dataset.c==='1'?' ('+c.value+')':'')+'\nTotal: '+(from?'from ':'')+'RM'+grand+' ('+sh+')\nDelivery: '+($('ar').value==='EM'?'East Malaysia':'West Malaysia')+'\n'+(dis?'Code discount: RM'+dis+'\n':'')+(nm.value?'Name: '+nm.value+'\n':'')+(w.value?'Wish note: '+w.value+'\n':'')+(cd.value.trim()?'Code: '+cd.value.trim().toUpperCase()+'\n':'')+(m.value?'Notes: '+m.value+'\n':'')+'I will send my photos here. Please show me a preview first.';
  wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
-[p,c,q,nm,w,m,cd].forEach(function(e){e.addEventListener('input',upd)});
+[p,c,q,nm,w,m,cd,$('ar')].forEach(function(e){e.addEventListener('input',upd)});
 document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){
  for(var i=0;i<p.options.length;i++){if(p.options[i].dataset.k===a.dataset.pick)p.selectedIndex=i}upd()})});
 upd();
