@@ -149,7 +149,7 @@ footer a{margin:0 10px;font-size:13px;letter-spacing:.16em;text-transform:upperc
 <div><label for="q">Quantity</label><select id="q"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
 <label for="n">Your name</label><input id="nm" placeholder="e.g. Aisyah">
 <label for="w">Wish note (free, max 150 characters)</label><textarea id="w" rows="3" maxlength="150" placeholder="A short message for the card…"></textarea><div class="cnt"><span id="wc">0</span>/150</div>
-<label for="cd">Friend's or creator's code (optional)</label><input id="cd" placeholder="e.g. BAE-SARAH" style="text-transform:uppercase">
+<label for="cd">Friend's or creator's code (optional)</label><input id="cd" placeholder="e.g. BAE-SARAH" style="text-transform:uppercase"><div class="cnt" id="cdn" style="text-align:left"></div>
 <label for="m">Other notes (optional)</label><textarea id="m" rows="2" placeholder="Add-ons, initial, deadline, urgent order…"></textarea>
 <div class="total"><span id="tl">Total (before shipping)</span><b id="t">RM89</b></div>
 <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
@@ -169,17 +169,19 @@ footer a{margin:0 10px;font-size:13px;letter-spacing:.16em;text-transform:upperc
 
 <script>
 var WA="@baeysic";
+var CODES={"BAE-JENNIE":5};
 function $(i){return document.getElementById(i)}
 var p=$('p'),c=$('c'),q=$('q'),nm=$('nm'),w=$('w'),m=$('m'),cd=$('cd'),t=$('t'),wa=$('wa'),tl=$('tl');
 function upd(){
  var o=p.options[p.selectedIndex];
- var tot=+o.value*+q.value;
+ var cc=cd.value.trim().toUpperCase(),dis=CODES[cc]||0,tot=Math.max(0,+o.value*+q.value-dis);
+ $('cdn').textContent=cc?(dis?'Code applied: RM'+dis+' off':'Code not recognised. You can still send it and we will check.'):'';
  var from=o.dataset.from==='1';
  t.textContent=(from?'from ':'')+'RM'+tot;
  tl.textContent=from?'Estimated total (before shipping)':'Total (before shipping)';
  $('colw').style.display=o.dataset.c==='1'?'':'none';
  $('wc').textContent=w.value.length;
- var msg='Hi Baeysic! I would like to order:\n'+q.value+' x '+o.dataset.n+(o.dataset.c==='1'?' ('+c.value+')':'')+'\nTotal: '+(from?'from ':'')+'RM'+tot+' (before shipping)\n'+(nm.value?'Name: '+nm.value+'\n':'')+(w.value?'Wish note: '+w.value+'\n':'')+(cd.value.trim()?'Code: '+cd.value.trim().toUpperCase()+'\n':'')+(m.value?'Notes: '+m.value+'\n':'')+'I will send my photos here. Please show me a preview first.';
+ var msg='Hi Baeysic! I would like to order:\n'+q.value+' x '+o.dataset.n+(o.dataset.c==='1'?' ('+c.value+')':'')+'\nTotal: '+(from?'from ':'')+'RM'+tot+' (before shipping)\n'+(dis?'Code discount: RM'+dis+'\n':'')+(nm.value?'Name: '+nm.value+'\n':'')+(w.value?'Wish note: '+w.value+'\n':'')+(cd.value.trim()?'Code: '+cd.value.trim().toUpperCase()+'\n':'')+(m.value?'Notes: '+m.value+'\n':'')+'I will send my photos here. Please show me a preview first.';
  wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 [p,c,q,nm,w,m,cd].forEach(function(e){e.addEventListener('input',upd)});
